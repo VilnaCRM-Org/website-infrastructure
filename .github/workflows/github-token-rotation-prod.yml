@@ -13,6 +13,7 @@ env:
 
 jobs:
   rotate-github-token:
+    if: github.ref == 'refs/heads/main'
     concurrency:
       group: github-token-rotation
       cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }}
